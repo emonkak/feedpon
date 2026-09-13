@@ -80,7 +80,7 @@ function renderMetaItems(
   items.push(
     html`
       <span class="ArticleHeader-Meta-separator">&middot;</span>
-      <${RelativeTime({ class: 'ArticleHeader-Meta-time', timeMillis: entry.published })}>
+      <${RelativeTime({ class: 'ArticleHeader-Meta-time', time: entry.published })}>
     `.withKey(2),
   );
   if (entry.engagement !== undefined) {

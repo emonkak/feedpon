@@ -1,31 +1,31 @@
 import type { HookObject, RenderContext } from 'barebind';
 
-export type CentralClockListener = (time: number) => void;
+export type CentralClockListener = (currentTime: number) => void;
 
 export class CentralClock implements HookObject<number> {
-  private readonly _resolutionMillis: number;
-  private _timeMillis = Date.now();
+  private readonly _resolution: number;
   private _listeners = new Set<CentralClockListener>();
   private _timer: ReturnType<typeof setInterval> | null = null;
 
-  constructor(resolutionMillis: number) {
-    this._resolutionMillis = resolutionMillis;
+  constructor(resolution: number) {
+    this._resolution = resolution;
   }
 
-  get timeMillis(): number {
-    return this._timeMillis;
+  get now(): number {
+    const timestamp = Date.now();
+    return timestamp - (timestamp % this._resolution);
   }
 
-  get resolutionMillis(): number {
-    return this._resolutionMillis;
+  get resolution(): number {
+    return this._resolution;
   }
 
   onUse(context: RenderContext): number {
-    const [currentTime, setCurrentTime] = context.useState(this.timeMillis);
+    const [currentTime, setCurrentTime] = context.useState(() => this.now);
 
     context.useEffect(() => {
-      return this.subscribe((timeMillis) => {
-        setCurrentTime(timeMillis);
+      return this.subscribe((currentTime) => {
+        setCurrentTime(currentTime);
       });
     }, [this]);
 
@@ -47,11 +47,11 @@ export class CentralClock implements HookObject<number> {
 
   private _startTimer(): void {
     this._timer = setInterval(() => {
-      this._timeMillis = Date.now();
+      const currentTime = this.now;
       for (const listener of this._listeners) {
-        listener(this._timeMillis);
+        listener(currentTime);
       }
-    }, this._resolutionMillis);
+    }, this._resolution);
   }
 
   private _stopTimer(): void {

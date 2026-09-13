@@ -12,12 +12,12 @@ const UNITS = [
 ] as const;
 
 export interface RelativeTimeProps {
-  timeMillis: number;
+  time: number;
   class?: string;
 }
 
 export const RelativeTime = createComponent(function RelativeTime({
-  timeMillis,
+  time,
   class: className,
 }: RelativeTimeProps) {
   const clock = this.inject(CentralClock);
@@ -31,7 +31,7 @@ export const RelativeTime = createComponent(function RelativeTime({
       timeZone,
     );
   const targetDate = Temporal.Instant.fromEpochMilliseconds(
-    timeMillis - (timeMillis % clock.resolutionMillis),
+    time - (time % clock.resolution),
   ).toZonedDateTimeISO(timeZone);
 
   return html`

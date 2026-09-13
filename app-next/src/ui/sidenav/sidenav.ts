@@ -82,7 +82,7 @@ export const Sidenav = createComponent(function Sidenav({
             <div class="SideMenu-Header-label">Feeds</div>
             <div class="SideMenu-Header-info">
               <div class="Badge invert small">
-                <${RelativeTime({ timeMillis: lastSynced })}>
+                <${RelativeTime({ time: lastSynced })}>
               </div>
             </div>
             <button class="SideMenu-Header-Action">
