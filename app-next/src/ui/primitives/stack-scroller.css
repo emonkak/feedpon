@@ -37,7 +37,7 @@
   &.previous,
   &.current {
     animation-name: StackScroller-Item-dim;
-    animation-timing-function: ease;
+    animation-timing-function: linear;
     position: sticky;
   }
 
@@ -91,6 +91,6 @@
   }
 
   to {
-    filter: brightness(0.8);
+    filter: brightness(0.6);
   }
 }
