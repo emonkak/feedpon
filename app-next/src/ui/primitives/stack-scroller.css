@@ -72,11 +72,11 @@
 .StackScroller-Anchor {
   position: absolute;
 
-  &.top {
+  &.top-start {
     inset-block-start: 0;
   }
 
-  &.middle {
+  &.top-end {
     inset-block-start: var(--StackScroller-itemHeight);
   }
 }

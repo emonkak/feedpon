@@ -88,7 +88,7 @@ export const StackScroller: StackScroller = createComponent(
     return html`
       <div class="StackScroller">
         <div
-          class=${['StackScroller-Anchor', previous !== undefined ? 'middle' : 'top']}
+          class=${['StackScroller-Anchor', previous !== undefined ? 'top-end' : 'top-start']}
           ${anchorRef}></div>
         <div
           class="StackScroller-Top"
