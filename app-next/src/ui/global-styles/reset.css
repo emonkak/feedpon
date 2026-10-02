@@ -72,11 +72,11 @@ ul {
 }
 
 blockquote {
-  margin-inline: 1.5rlh;
+  margin-inline: 2rem;
 }
 
 dd {
-  margin-inline-start: 1rlh;
+  margin-inline-start: 2rem;
 }
 
 figure {
@@ -99,7 +99,7 @@ figcaption {
 menu,
 ol,
 ul {
-  padding-inline-start: 1.5rlh;
+  padding-inline-start: 2rem;
 
   &:where([class]) {
     list-style: none;
