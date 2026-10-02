@@ -2,11 +2,10 @@
   --StackScroller-headerHeight: 2rlh;
   --StackScroller-itemHeight: calc(100vh - var(--StackScroller-headerHeight));
   overflow-anchor: none;
+  position: relative;
 }
 
 .StackScroller-List {
-  position: relative;
-
   &::before {
     block-size: var(--StackScroller-itemHeight);
     content: "";
@@ -71,6 +70,7 @@
 
 .StackScroller-Anchor {
   position: absolute;
+  scroll-margin-block-start: var(--StackScroller-headerHeight);
 
   &.top-start {
     inset-block-start: 0;
@@ -82,7 +82,8 @@
 }
 
 .StackScroller-Top {
-  transform: translateY(calc(var(--StackScroller-headerHeight) * -1));
+  inset-block-start: calc(var(--StackScroller-headerHeight) * -1);
+  position: absolute;
 }
 
 @keyframes StackScroller-Item-dim {
