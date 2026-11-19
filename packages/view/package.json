@@ -9,8 +9,8 @@
     "@feedpon/hatena-bookmark-client": "workspace:^",
     "@feedpon/model": "workspace:^",
     "@feedpon/primitives": "workspace:^",
-    "@types/chrome": "^0.2.9",
+    "@types/chrome": "^0.3.10",
     "barebind": "catalog:",
-    "motion": "^13.2.0"
+    "motion": "^15.0.1"
   }
 }

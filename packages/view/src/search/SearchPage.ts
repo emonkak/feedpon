@@ -5,7 +5,7 @@ import * as subscriptionActions from '@feedpon/model/actions/subscription';
 import * as uiActions from '@feedpon/model/actions/ui';
 import { Navbar } from '@feedpon/primitives';
 import { createComponent, html } from 'barebind';
-import { LocalAtom } from 'barebind/addons/signal';
+import { Atom } from 'barebind/signal';
 import { MainLayout } from '../layout/MainLayout.ts';
 import { SearchResultView } from './SearchResultView.ts';
 
@@ -23,7 +23,7 @@ export const SearchPage = createComponent<SearchPageProps>(function SearchPage({
   const searching = this.use(state$.get('searching'));
   const subscriptions = this.use(state$.get('subscriptions'));
 
-  const query$ = this.use(LocalAtom(query ?? searchQuery));
+  const query$ = this.useMemo(() => new Atom(query ?? searchQuery), []);
 
   const { searchFeeds } = this.use(BindActionCreators(AppStore, searchActions));
   const {

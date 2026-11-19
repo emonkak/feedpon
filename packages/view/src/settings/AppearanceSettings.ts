@@ -3,7 +3,7 @@ import type { Theme } from '@feedpon/model';
 import { AppStore } from '@feedpon/model';
 import * as appearanceActions from '@feedpon/model/actions/appearance';
 import { createComponent, html } from 'barebind';
-import { LocalAtom } from 'barebind/addons/signal';
+import { Atom } from 'barebind/signal';
 
 export interface AppearanceSettingsProps {}
 
@@ -13,7 +13,7 @@ export const AppearanceSettings = createComponent<AppearanceSettingsProps>(
     const currentUserStyle = this.use(state$.get('userStyle'));
     const currentTheme = this.use(state$.get('theme'));
 
-    const userStyle$ = this.use(LocalAtom(currentUserStyle));
+    const userStyle$ = this.useMemo(() => new Atom(currentUserStyle), []);
 
     const { updateTheme, updateUserStyle } = this.use(
       BindActionCreators(AppStore, appearanceActions),

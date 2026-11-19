@@ -1,5 +1,5 @@
 import { createComponent, html } from 'barebind';
-import type { NavigationScene } from 'barebind/addons/router';
+import type { NavigationScene } from 'barebind/router';
 
 export interface SidetocProps {
   scene: NavigationScene;

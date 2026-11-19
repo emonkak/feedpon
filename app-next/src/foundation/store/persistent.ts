@@ -1,4 +1,8 @@
-import type { Derivable, InvalidateEvent } from 'barebind/addons/signal';
+import {
+  flattenPath,
+  type InvalidationEvent,
+  type Slice,
+} from 'barebind/signal';
 import type { ObjectStoreManager } from '../database/types.ts';
 import type { Action, AsyncPlugin, Dispatch, Store } from './store.ts';
 
@@ -103,7 +107,7 @@ export class PersistentPlugin<TState, TContext>
   }
 }
 
-function applyPatch<T>(state$: Derivable<T>, patch: Patch): void {
+function applyPatch<T>(state$: Slice<T>, patch: Patch): void {
   switch (patch.op) {
     case PatchOp.SET: {
       const target$ = lookupProperty(state$, patch.path);
@@ -122,30 +126,29 @@ function applyPatch<T>(state$: Derivable<T>, patch: Patch): void {
   }
 }
 
-function createPatch(event: InvalidateEvent, version: number): Patch {
-  switch (event.type) {
-    case 'set':
-      return {
-        path: event.path,
-        op: PatchOp.SET,
-        value: event.newValue,
-        version,
-      };
-    case 'delete':
-      return {
-        path: event.path,
-        op: PatchOp.DELETE,
-        value: undefined,
-        version,
-      };
+function createPatch(event: InvalidationEvent, version: number): Patch {
+  if (event.oldValue === undefined && event.newValue === undefined) {
+    return {
+      path: flattenPath(event.path),
+      op: PatchOp.DELETE,
+      value: undefined,
+      version,
+    };
+  } else {
+    return {
+      path: flattenPath(event.path),
+      op: PatchOp.SET,
+      value: event.newValue,
+      version,
+    };
   }
 }
 
 function lookupProperty(
-  state$: Derivable<any>,
+  state$: Slice<any>,
   path: PropertyKey[],
-): Derivable<unknown> | undefined {
-  let target$: Derivable<unknown> | undefined = state$;
+): Slice<unknown> | undefined {
+  let target$: Slice<unknown> | undefined = state$;
   for (let i = 0, l = path.length; i < l; i++) {
     target$ = target$.get(path[i]!);
     if (target$ === undefined) {

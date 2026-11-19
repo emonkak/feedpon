@@ -4,7 +4,7 @@ import { AppStore } from '@feedpon/model';
 import * as uiActions from '@feedpon/model/actions/ui';
 import { Modal, Swipeable } from '@feedpon/primitives';
 import { createComponent, html } from 'barebind';
-import { NavigationContext } from 'barebind/addons/router';
+import { NavigationContext } from 'barebind/router';
 import { AppCommandHandler } from '../CommandHandler.ts';
 import { KeyboardShortcutTable } from '../keyboard/KeyboardShortcutTable.ts';
 import { NotificationStack } from '../notification/NotificationStack.ts';

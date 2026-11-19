@@ -5,7 +5,7 @@ import {
   type NavigationAdapter,
   Router,
   route,
-} from 'barebind/addons/router';
+} from 'barebind/router';
 import { AboutPage } from './about/AboutPage.ts';
 import { CategoriesPage } from './category/CategoriesPage.ts';
 import { DashboardPage } from './dashboard/DashboardPage.ts';

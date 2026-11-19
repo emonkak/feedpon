@@ -1,4 +1,5 @@
 import { createComponent } from 'barebind';
+import { Derived } from 'barebind/signal';
 import type { AppStore } from '../../state/store.ts';
 import { AuthPage } from './auth-page.ts';
 
@@ -12,7 +13,10 @@ export const AuthGuard = createComponent(function AuthGuard({
   store,
 }: AuthGuardProps) {
   const isAuthenticated = this.use(
-    store.state$.get('credential').map((credential) => credential !== null),
+    new Derived(
+      (credential) => credential !== null,
+      [store.state$.get('credential')],
+    ),
   );
   return isAuthenticated ? children : AuthPage({});
 });

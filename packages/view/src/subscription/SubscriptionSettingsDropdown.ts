@@ -2,7 +2,7 @@ import type { Category, Feed, Subscription } from '@feedpon/model';
 import type { MenuItem } from '@feedpon/primitives';
 import { Dropdown, openAlertDialog } from '@feedpon/primitives';
 import { createComponent, html } from 'barebind';
-import { LocalAtom } from 'barebind/addons/signal';
+import { Atom } from 'barebind/signal';
 
 interface SubscriptionSettingsDropdownProps {
   categories: Category[];
@@ -28,7 +28,7 @@ export const SubscriptionSettingsDropdown =
       onSubscriptionUpdate,
       subscription,
     }) {
-      const newLabel$ = this.use(LocalAtom(''));
+      const newLabel$ = this.useMemo(() => new Atom(''), []);
 
       const handleCategoryCreate = this.useCallback(
         async (event: Event) => {

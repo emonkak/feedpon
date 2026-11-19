@@ -6,7 +6,7 @@ import {
   type RenderContext,
   type VComponent,
 } from 'barebind';
-import { EffectEvent } from 'barebind/addons/hooks';
+import { EffectEvent } from 'barebind/hooks';
 import { IsMounted } from './hooks/IsMounted.ts';
 import { PreviousValue } from './hooks/PreviousValue.ts';
 import { throttle } from './utils/throttle.ts';

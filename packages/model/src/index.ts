@@ -9,7 +9,7 @@ import {
 import type * as hatenaBookmark from '@feedpon/hatena-bookmark-client';
 import type * as wedata from '@feedpon/wedata-client';
 import type { HookObject, RenderContext } from 'barebind';
-import type { Derivable } from 'barebind/addons/signal';
+import type { Slice } from 'barebind/signal';
 import {
   type Comparer,
   orderByAscending,
@@ -28,7 +28,7 @@ export interface AppContext {
   feedlyClient: feedly.FeedlyClient;
   hatenaBookmarkClient: hatenaBookmark.HatenaBookmarkClient;
   scrollController: ScrollController;
-  state$: Derivable<AppState>;
+  state$: Slice<AppState>;
   stateRepository: AppStateRepository;
   wedataClient: wedata.WedataClient;
 }

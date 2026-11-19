@@ -10,17 +10,17 @@
     "watch": "wireit"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.12",
-    "@types/node": "^26.5.0",
-    "@vitest/coverage-v8": "^5.0.0",
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
     "barebind": "catalog:",
     "esbuild": "^0.28.2",
     "esbuild-plugin-minify-templates": "github:emonkak/barebind#path:tools/esbuild-plugin-minify-templates",
     "esbuild-plugin-native-css-module": "^1.4.0",
-    "fast-check": "^4.9.0",
+    "fast-check": "^4.11.0",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.0",
-    "wireit": "^0.14.13"
+    "vitest": "^5.1.2",
+    "wireit": "^0.15.0"
   },
   "wireit": {
     "build": {

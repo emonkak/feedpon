@@ -1,6 +1,6 @@
 import type { AppStore } from '@feedpon/model';
 import { createComponent, html } from 'barebind';
-import { HashAdapter, SyncNavigationScene } from 'barebind/addons/router';
+import { HashAdapter, SyncNavigationScene } from 'barebind/router';
 import { Dispatcher } from './Dispatcher.ts';
 
 export interface AppProps {

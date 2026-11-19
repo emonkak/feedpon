@@ -6,7 +6,8 @@ import * as subscriptionActions from '@feedpon/model/actions/subscription';
 import type { MenuItem } from '@feedpon/primitives';
 import { AutoComplete, RelativeTime } from '@feedpon/primitives';
 import { createComponent, html } from 'barebind';
-import { NavigationContext } from 'barebind/addons/router';
+import { NavigationContext } from 'barebind/router';
+import { Derived } from 'barebind/signal';
 import { ProfileDropdown } from './ProfileDropdown.ts';
 import { SubscriptionsSettingsDropdown } from './SubscriptionsSettingsDropdown.ts';
 import { SubscriptionsTree } from './SubscriptionsTree.ts';
@@ -22,13 +23,13 @@ export const Sidebar = createComponent<SidebarProps>(function Sidebar() {
   const profile = this.use(state$.get('profile'));
   const profileLoading = this.use(state$.get('profileLoading'));
   const selectedStreamId = this.use(
-    state$
-      .get('session')
-      .map((session) =>
+    new Derived(
+      (session) =>
         session !== null && decodeURIComponent(scene.url).endsWith(session.id)
           ? session.id
           : null,
-      ),
+      [state$.get('session')],
+    ),
   );
   const subscriptions = this.use(state$.get('unsortedSubscriptions'));
   const subscriptionsLoading = this.use(state$.get('subscriptionsLoading'));

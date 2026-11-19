@@ -6,7 +6,7 @@ import type {
 import type { MenuItem } from '@feedpon/primitives';
 import { Dropdown } from '@feedpon/primitives';
 import { createComponent, html } from 'barebind';
-import { LocalAtom, LocalComputed } from 'barebind/addons/signal';
+import { Atom, Derived } from 'barebind/signal';
 
 interface SessionSetttingsDropdownProps {
   disabled: boolean;
@@ -24,21 +24,22 @@ export const SessionSettingsDropdown =
       disabled,
       onSessionSettingsUpdate,
     }) {
-      const count$ = this.use(LocalAtom(sessionSettings.count));
-      const layout$ = this.use(LocalAtom(sessionSettings.layout));
-      const ranked$ = this.use(LocalAtom(sessionSettings.ranked));
-      const unreadOnly$ = this.use(LocalAtom(sessionSettings.unreadOnly));
+      const count$ = this.use(() => new Atom(sessionSettings.count));
+      const layout$ = this.use(() => new Atom(sessionSettings.layout));
+      const ranked$ = this.use(() => new Atom(sessionSettings.ranked));
+      const unreadOnly$ = this.use(() => new Atom(sessionSettings.unreadOnly));
       const sessionSettings$ = this.use(
-        LocalComputed(
-          (count, layout, ranked, unreadOnly) =>
-            ({
-              count,
-              layout,
-              ranked,
-              unreadOnly,
-            }) satisfies SessionSettings,
-          [count$, layout$, ranked$, unreadOnly$],
-        ),
+        () =>
+          new Derived(
+            (count, layout, ranked, unreadOnly) =>
+              ({
+                count,
+                layout,
+                ranked,
+                unreadOnly,
+              }) satisfies SessionSettings,
+            [count$, layout$, ranked$, unreadOnly$],
+          ),
       );
 
       const handleSessionSettingsUpdate = () => {

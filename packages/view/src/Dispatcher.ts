@@ -1,6 +1,6 @@
 import type { AppStore, Theme } from '@feedpon/model';
 import { type Bindable, createComponent, type HookFunction } from 'barebind';
-import { NavigationContext } from 'barebind/addons/router';
+import { NavigationContext } from 'barebind/router';
 
 import { AuthenticationPage } from './authentication/AuthenticationPage.ts';
 import { SidebarLayout } from './layout/SidebarLayout.ts';

@@ -3,7 +3,7 @@ import { AppStore } from '@feedpon/model';
 import * as uiActions from '@feedpon/model/actions/ui';
 import { Dropdown, Navbar } from '@feedpon/primitives';
 import { createComponent, html } from 'barebind';
-import { NavigationContext } from 'barebind/addons/router';
+import { NavigationContext } from 'barebind/router';
 import { MainLayout } from '../layout/MainLayout.ts';
 
 export interface AboutPageProps {}
@@ -39,10 +39,8 @@ SOFTWARE.
 ];
 
 export const AboutPage = createComponent<AboutPageProps>(function AboutPage() {
-  const { state$ } = this.use(AppStore);
   const { adapter: navigator } = this.inject(NavigationContext);
   const { toggleSidebar } = this.use(BindActionCreators(AppStore, uiActions));
-  const version = this.use(state$.get('version'));
 
   const handleGoKitchensink = this.useCallback(() => {
     navigator.navigate('/kitchensink');
@@ -106,9 +104,6 @@ export const AboutPage = createComponent<AboutPageProps>(function AboutPage() {
         >
           <img src="./img/logo.svg" width="244" height="88">
         </a>
-        <div>
-          Version <strong>${version}</strong>
-        </div>
       </div>
     </section>
     <section class="section">

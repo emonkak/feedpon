@@ -5,16 +5,15 @@ import { type AppContext, AppState, AppStore } from '@feedpon/model';
 import { App } from '@feedpon/view';
 import { WedataClient } from '@feedpon/wedata-client';
 import { DOMAdapter, DOMRoot, Runtime } from 'barebind';
-import { Derivable } from 'barebind/addons/signal';
-import { UpdateLogger } from 'barebind/addons/update-logger';
-import { UpdateProfiler } from 'barebind/addons/update-profiler';
+import { UpdateLogger, UpdateProfiler } from 'barebind/middlewares';
+import { Slice } from 'barebind/signal';
 import { ChromeAuthenticator } from './ChromeAuthenticator.ts';
 import { ErrorHandlerMiddleware } from './ErrorHandlerMiddleware.ts';
 import { IndexedDBStateRepository } from './IndexedDBStateRepository.ts';
 import { SmoothScrollController } from './SmoothScrollController.ts';
 
 const prepareStore = async (): Promise<AppStore> => {
-  const state = Derivable.from(new AppState());
+  const state = Slice.from(new AppState());
   const context: AppContext = {
     feedlyAuthMutex: new Mutex(),
     feedlyAuthenticator: new ChromeAuthenticator(),
@@ -28,7 +27,7 @@ const prepareStore = async (): Promise<AppStore> => {
     hatenaBookmarkClient: new HatenaBookmarkClient(),
     scrollController: new SmoothScrollController(),
     stateRepository: new IndexedDBStateRepository(),
-    state$: Derivable.from(new AppState()),
+    state$: Slice.from(new AppState()),
     wedataClient: new WedataClient(),
   };
   const store = new AppStore(state, context);
@@ -37,7 +36,7 @@ const prepareStore = async (): Promise<AppStore> => {
   return store;
 };
 const runtime = new Runtime(new DOMAdapter());
-const root = new DOMRoot(document.body, runtime);
+const root = new DOMRoot(runtime, document.body);
 
 DEBUG: {
   runtime.use(new UpdateLogger());

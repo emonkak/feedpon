@@ -12,7 +12,7 @@ import {
   VirtualScrollList,
 } from '@feedpon/primitives';
 import { createComponent, html, type Ref, text } from 'barebind';
-import { NavigationContext } from 'barebind/addons/router';
+import { NavigationContext } from 'barebind/router';
 import { MainLayout } from '../layout/MainLayout.ts';
 import { SubscriptionView } from '../subscription/SubscriptionView.ts';
 import { CategoryForm } from './CategoryForm.ts';

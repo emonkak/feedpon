@@ -1,5 +1,5 @@
 import { Readability } from '@mozilla/readability';
-import type { Derivable } from 'barebind/addons/signal';
+import type { Slice } from 'barebind/signal';
 import type { AppAction } from '../index.ts';
 import {
   type AppState,
@@ -705,9 +705,9 @@ function extractFullContentBySiteinfos(
 }
 
 function lookupEntry(
-  state$: Derivable<AppState>,
+  state$: Slice<AppState>,
   entryId: string,
-): Derivable<Entry> | undefined {
+): Slice<Entry> | undefined {
   const items$ = state$.get('stream').get('items');
   if (items$ === undefined) {
     return undefined;
@@ -718,7 +718,7 @@ function lookupEntry(
     return undefined;
   }
 
-  return items$.get(index) as Derivable<Entry>;
+  return items$.get(index) as Slice<Entry>;
 }
 
 function isFeedId(streamId: string): boolean {

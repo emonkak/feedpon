@@ -7,7 +7,7 @@ import {
   type RenderContext,
   type VComponent,
 } from 'barebind';
-import { EffectEvent, ImperativeHandle } from 'barebind/addons/hooks';
+import { EffectEvent, ImperativeHandle } from 'barebind/hooks';
 
 export interface VirtualScroller
   extends Component<VirtualScrollerProps<any, any, any>> {

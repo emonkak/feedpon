@@ -1,5 +1,6 @@
 import type { Stream } from '@feedpon/feedly-client';
 import { createComponent, html } from 'barebind';
+import { Derived } from 'barebind/signal';
 import { updateScrollIndex } from '../../state/actions.ts';
 import { AppStore, type Session } from '../../state/store.ts';
 import { StackScroller } from '../primitives/stack-scroller.ts';
@@ -16,13 +17,10 @@ export const StreamPage = createComponent(function StreamPage({
   stream: initialStream,
 }: StreamPageProps) {
   const store = this.inject(AppStore);
-  const session$ = store.state$
-    .get('session')
-    .scan(
-      (prevSession, nextSession) =>
-        nextSession?.id === prevSession.id ? nextSession : prevSession,
-      initialSession,
-    );
+  const session$ = new Derived(
+    (session) => (session?.id === initialSession.id ? session : initialSession),
+    [store.state$.get('session')],
+  );
   const session = this.use(session$);
   const [stream, _setStream] = this.useState(initialStream);
 

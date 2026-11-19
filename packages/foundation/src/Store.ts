@@ -1,8 +1,8 @@
-import type { Derivable } from 'barebind/addons/signal';
+import type { Slice } from 'barebind/signal';
 import { LinkedList } from './LinkedList.ts';
 
 export type Action<TState, TContext, TResult> = (
-  state: Derivable<TState>,
+  state: Slice<TState>,
   context: TContext,
   dispatch: Dispatch<TState, TContext>,
 ) => TResult;
@@ -34,14 +34,14 @@ export interface SyncPlugin<TState, TContext> {
 }
 
 export class Store<TState, TContext> {
-  private readonly _state$: Derivable<TState>;
+  private readonly _state$: Slice<TState>;
 
   private readonly _context: TContext;
 
   private readonly _plugins: LinkedList<Plugin<TState, TContext>> =
     new LinkedList();
 
-  constructor(state$: Derivable<TState>, context: TContext) {
+  constructor(state$: Slice<TState>, context: TContext) {
     this._state$ = state$;
     this._context = context;
   }
@@ -50,7 +50,7 @@ export class Store<TState, TContext> {
     return this._context;
   }
 
-  get state$(): Derivable<TState> {
+  get state$(): Slice<TState> {
     return this._state$;
   }
 

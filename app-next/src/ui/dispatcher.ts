@@ -3,7 +3,7 @@ import type {
   NavigationAdapter,
   NavigationScene,
   Router,
-} from 'barebind/addons/router';
+} from 'barebind/router';
 import type { AppStore } from '../state/store.ts';
 import { AsyncResource } from './hooks/async-resource.ts';
 import { ReaderLayout } from './layouts/reader-layout.ts';

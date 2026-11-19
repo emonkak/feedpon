@@ -1,4 +1,8 @@
-import type { Derivable, InvalidateEvent } from 'barebind/addons/signal';
+import {
+  flattenPath,
+  type InvalidationEvent,
+  type Slice,
+} from 'barebind/signal';
 import { ImmutableMap } from '../ImmutableMap.ts';
 import type { Action, AsyncPlugin, Dispatch, Store } from '../Store.ts';
 
@@ -86,10 +90,10 @@ export class PersistentPlugin<TState, TContext>
   }
 }
 
-function applyPatch<T>(state$: Derivable<T>, patch: Patch): void {
+function applyPatch<T>(state$: Slice<T>, patch: Patch): void {
   switch (patch.kind) {
     case PatchKind.SET: {
-      const target$ = lookupProperty(state$ as Derivable<unknown>, patch.path);
+      const target$ = lookupProperty(state$ as Slice<unknown>, patch.path);
       if (target$ !== undefined) {
         switch (patch.type) {
           case 'ImmutableMap':
@@ -107,7 +111,7 @@ function applyPatch<T>(state$: Derivable<T>, patch: Patch): void {
     }
     case PatchKind.DELETE: {
       const target$ = lookupProperty(
-        state$ as Derivable<unknown>,
+        state$ as Slice<unknown>,
         patch.path.slice(0, -1),
       );
       if (target$ !== undefined) {
@@ -118,11 +122,41 @@ function applyPatch<T>(state$: Derivable<T>, patch: Patch): void {
   }
 }
 
+function createPatch(event: InvalidationEvent, version: number): Patch {
+  if (event.oldValue !== undefined || event.newValue !== undefined) {
+    if (event.newValue instanceof ImmutableMap) {
+      return {
+        path: flattenPath(event.path),
+        kind: PatchKind.SET,
+        type: 'ImmutableMap',
+        value: Array.from(event.newValue.entries()),
+        version,
+      };
+    } else {
+      return {
+        path: flattenPath(event.path),
+        kind: PatchKind.SET,
+        type: null,
+        value: event.newValue,
+        version,
+      };
+    }
+  } else {
+    return {
+      path: flattenPath(event.path),
+      kind: PatchKind.DELETE,
+      type: null,
+      value: undefined,
+      version,
+    };
+  }
+}
+
 function lookupProperty(
-  state$: Derivable<unknown>,
+  state$: Slice<unknown>,
   path: PropertyKey[],
-): Derivable<unknown> | undefined {
-  let target$: Derivable<unknown> | undefined = state$;
+): Slice<unknown> | undefined {
+  let target$: Slice<unknown> | undefined = state$;
   for (let i = 0, l = path.length; i < l; i++) {
     target$ = target$.get(path[i]!);
     if (target$ === undefined) {
@@ -130,37 +164,6 @@ function lookupProperty(
     }
   }
   return target$;
-}
-
-function createPatch(event: InvalidateEvent, version: number): Patch {
-  switch (event.type) {
-    case 'set':
-      if (event.newValue instanceof ImmutableMap) {
-        return {
-          path: event.path,
-          kind: PatchKind.SET,
-          type: 'ImmutableMap',
-          value: Array.from(event.newValue.entries()),
-          version,
-        };
-      } else {
-        return {
-          path: event.path,
-          kind: PatchKind.SET,
-          type: null,
-          value: event.newValue,
-          version,
-        };
-      }
-    case 'delete':
-      return {
-        path: event.path,
-        kind: PatchKind.DELETE,
-        type: null,
-        value: undefined,
-        version,
-      };
-  }
 }
 
 function requestPersistentCallback(callback: () => void): void {

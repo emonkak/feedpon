@@ -1,8 +1,7 @@
 import { FeedlyClient } from '@feedpon/feedly-client';
 import { DOMAdapter, DOMRoot, Runtime } from 'barebind';
-import { HashAdapter } from 'barebind/addons/router';
-import { UpdateLogger } from 'barebind/addons/update-logger';
-import { UpdateProfiler } from 'barebind/addons/update-profiler';
+import { UpdateLogger, UpdateProfiler } from 'barebind/middlewares';
+import { HashAdapter } from 'barebind/router';
 import { ChromeAuthenticator } from './foundation/authenticator/chrome.ts';
 import { IDBObjectStoreManager } from './foundation/database/indexed-db.ts';
 import { Mutex } from './foundation/mutex.ts';
@@ -38,7 +37,7 @@ async function prepareStore(): Promise<AppStore> {
 }
 
 const runtime = new Runtime(new DOMAdapter());
-const root = new DOMRoot(document.body, runtime);
+const root = new DOMRoot(runtime, document.body);
 
 runtime.use(new UpdateLogger());
 runtime.use(new UpdateProfiler());

@@ -16,7 +16,7 @@ import {
   toggleKeyboardShortcuts,
   toggleSidebar,
 } from '@feedpon/model/actions/ui';
-import type { NavigationAdapter } from 'barebind/addons/router';
+import type { NavigationAdapter } from 'barebind/router';
 import { cubicBezier } from 'motion';
 
 export class AppCommandHandler implements CommandHandler {

@@ -58,7 +58,7 @@ export async function openModal(props: ModalProps): Promise<void> {
     },
   });
   const runtime = new Runtime(new DOMAdapter());
-  const root = new DOMRoot(document.body, runtime);
+  const root = new DOMRoot(runtime, document.body);
   await root.render(element).finished;
   try {
     return await promise;

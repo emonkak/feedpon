@@ -1,7 +1,7 @@
 import type { Category } from '@feedpon/model';
 import { openAlertDialog } from '@feedpon/primitives';
 import { createComponent, html } from 'barebind';
-import { LocalAtom } from 'barebind/addons/signal';
+import { Atom } from 'barebind/signal';
 
 interface CategoryFormProps {
   category: Category;
@@ -17,7 +17,7 @@ export const CategoryForm = createComponent<CategoryFormProps>(
   function CategoryForm({ category, onCategoryDelete, onCategoryUpdate }) {
     const [isLoading, setIsLoading] = this.useState(false);
 
-    const newLabel$ = this.use(LocalAtom(category.label ?? ''));
+    const newLabel$ = this.useMemo(() => new Atom(category.label ?? ''), []);
 
     const handleDelete = this.useCallback(() => {
       openAlertDialog({

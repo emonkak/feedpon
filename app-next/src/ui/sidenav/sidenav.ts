@@ -1,5 +1,5 @@
 import { createComponent, html } from 'barebind';
-import type { NavigationScene } from 'barebind/addons/router';
+import type { NavigationScene } from 'barebind/router';
 import { reloadSubscriptions } from '../../state/actions.ts';
 import { AppStore } from '../../state/store.ts';
 import { RelativeTime } from '../primitives/relative-time.ts';

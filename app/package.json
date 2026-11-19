@@ -13,7 +13,7 @@
     "@feedpon/model": "workspace:^",
     "@feedpon/view": "workspace:^",
     "@feedpon/wedata-client": "workspace:^",
-    "@types/chrome": "^0.2.9",
+    "@types/chrome": "^0.3.10",
     "barebind": "catalog:"
   },
   "wireit": {

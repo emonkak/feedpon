@@ -1,5 +1,5 @@
 import type { VElement } from 'barebind';
-import { decoded, Router, route } from 'barebind/addons/router';
+import { decoded, Router, route } from 'barebind/router';
 import { getStream, startSession } from '../state/actions.ts';
 import type { AppStore } from '../state/store.ts';
 import { IndexPage } from './index/index-page.ts';

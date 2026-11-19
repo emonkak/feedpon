@@ -4,7 +4,7 @@ import { AppStore } from '@feedpon/model';
 import * as streamActions from '@feedpon/model/actions/stream';
 import { openAlertDialog } from '@feedpon/primitives';
 import { createComponent, html } from 'barebind';
-import { LocalAtom, LocalComputed } from 'barebind/addons/signal';
+import { Atom, Derived } from 'barebind/signal';
 
 export interface StreamSettingsProps {}
 
@@ -16,32 +16,49 @@ export const StreamSettings = createComponent<StreamSettingsProps>(
     );
     const currentStreamSettings = this.use(state$.get('streamSettings'));
 
-    const count$ = this.use(LocalAtom(currentDefaultSessionSettings.count));
-    const ranked$ = this.use(LocalAtom(currentDefaultSessionSettings.ranked));
-    const layout$ = this.use(LocalAtom(currentDefaultSessionSettings.layout));
-    const unreadOnly$ = this.use(
-      LocalAtom(currentDefaultSessionSettings.unreadOnly),
+    const count$ = this.useMemo(
+      () => new Atom(currentDefaultSessionSettings.count),
+      [],
     );
-    const maxSessions$ = this.use(LocalAtom(currentStreamSettings.maxSessions));
+    const ranked$ = this.useMemo(
+      () => new Atom(currentDefaultSessionSettings.ranked),
+      [],
+    );
+    const layout$ = this.useMemo(
+      () => new Atom(currentDefaultSessionSettings.layout),
+      [],
+    );
+    const unreadOnly$ = this.useMemo(
+      () => new Atom(currentDefaultSessionSettings.unreadOnly),
+      [],
+    );
+    const maxSessions$ = this.useMemo(
+      () => new Atom(currentStreamSettings.maxSessions),
+      [],
+    );
 
-    const defaultSessionSettings$ = this.use(
-      LocalComputed(
-        (count, ranked, layout, unreadOnly) => ({
-          count,
-          ranked,
-          layout,
-          unreadOnly,
-        }),
-        [count$, ranked$, layout$, unreadOnly$],
-      ),
+    const defaultSessionSettings$ = this.useMemo(
+      () =>
+        new Derived(
+          (count, ranked, layout, unreadOnly) => ({
+            count,
+            ranked,
+            layout,
+            unreadOnly,
+          }),
+          [count$, ranked$, layout$, unreadOnly$],
+        ),
+      [],
     );
-    const streamSettings$ = this.use(
-      LocalComputed(
-        (maxSessions) => ({
-          maxSessions,
-        }),
-        [maxSessions$],
-      ),
+    const streamSettings$ = this.useMemo(
+      () =>
+        new Derived(
+          (maxSessions) => ({
+            maxSessions,
+          }),
+          [maxSessions$],
+        ),
+      [],
     );
 
     const {

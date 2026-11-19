@@ -6,7 +6,7 @@ import {
   type VirtualScrollerHandle,
 } from '@feedpon/primitives';
 import { createComponent, html, type Ref } from 'barebind';
-import { EffectEvent } from 'barebind/addons/hooks';
+import { EffectEvent } from 'barebind/hooks';
 import { EntryView } from './EntryView.ts';
 
 export interface EntryListProps {
